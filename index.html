@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Ropa</title>
+    <!-- Font Awesome 6 (iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Playfair Display para títulos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- ========== NAVBAR ========== -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-crown"></i> MarketPro
+            </div>
+            <div class="nav-links">
+                <a href="#inicio" class="active">Inicio</a>
+                <a href="#ofertas">Ofertas</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="auth-container" id="auth-container"></div>
+            <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Bienvenido a <span class="highlight">MarketPro</span></h1>
+                <p class="hero-subtitle">Descubre los mejores productos con ofertas exclusivas. Calidad y precio en un solo lugar.</p>
+                <a href="#productos" class="btn-hero">Ver productos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hero" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ========== OFERTAS DESTACADAS ========== -->
+        <section id="ofertas" class="ofertas">
+            <div class="section-header">
+                <h2><i class="fas fa-fire"></i> Ofertas del día</h2>
+                <p>Productos con descuentos especiales por tiempo limitado</p>
+            </div>
+            <div class="ofertas-grid" id="ofertas-grid"></div>
+        </section>
+
+        <!-- ========== PRODUCTOS ========== -->
+        <section id="productos" class="productos">
+            <div class="section-header">
+                <h2><i class="fas fa-tag"></i> Nuestros Productos</h2>
+                <p>Explora nuestra amplia variedad</p>
+            </div>
+            <!-- Barra de búsqueda y filtros -->
+            <div class="product-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Buscar producto...">
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="electronics">Electrónica</button>
+                    <button class="filter-btn" data-category="clothing">Ropa</button>
+                    <button class="filter-btn" data-category="home">Hogar</button>
+                </div>
+            </div>
+            <!-- Grid de productos -->
+            <div id="product-list" class="product-grid"></div>
+        </section>
+
+        <!-- ========== CONTACTO ========== -->
+        <section id="contacto" class="contacto">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope"></i> Contacto</h2>
+                <p>¿Tienes preguntas? Escríbenos</p>
+            </div>
+            <div class="contact-container">
+                <form id="contact-form" class="contact-form">
+                    <input type="text" id="contact-name" placeholder="Tu nombre" required>
+                    <input type="email" id="contact-email" placeholder="Tu correo" required>
+                    <textarea id="contact-message" placeholder="Tu mensaje" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Enviar mensaje</button>
+                </form>
+                <div class="contact-info">
+                    <h3>Información de contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Principal 123, Ciudad de Mexico</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                    <p><i class="fas fa-envelope"></i> soporte@marketpro.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CARRITO FLOTANTE ========== -->
+        <div class="cart-floating" id="cart-floating">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Carrito <span id="cart-count">0</span></h3>
+                <button id="toggle-cart" class="toggle-cart"><i class="fas fa-chevron-up"></i></button>
+            </div>
+            <div class="cart-body" id="cart-body">
+                <div id="cart-items" class="cart-items"></div>
+                <div id="cart-total" class="cart-total"></div>
+                <button id="clear-cart-btn" class="clear-cart">Vaciar carrito</button>
+            </div>
+        </div>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <p>&copy; 2026 MarketPro. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- ========== MODALES ========== -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login-modal')">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h2>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p>¿No tienes cuenta? <a href="#" onclick="openModal('register-modal'); closeModal('login-modal');">Regístrate</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('register-modal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Registro</h2>
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <input type="text" id="register-name" placeholder="Nombre completo" required>
+                <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary">Registrarse</button>
+            </form>
+            <p>¿Ya tienes cuenta? <a href="#" onclick="openModal('login-modal'); closeModal('register-modal');">Inicia sesión</a></p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
